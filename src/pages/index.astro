@@ -1,0 +1,168 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/common/Header.astro';
+import Hero from '../components/home/Hero.astro';
+import Services from '../components/home/Services.astro';
+import { siteConfig } from '../data/siteConfig.json';
+
+const paleta = siteConfig.estilo.paleta;
+const { nombre, ciudad } = siteConfig.veterinaria;
+---
+
+<Layout>
+	<Header />
+	<main>
+		<Hero />
+		<Services />
+
+    <!-- Why Us Section -->
+    <section class={`py-32 overflow-hidden ${paleta === 'cosmic' ? 'bg-dark text-white' : 'bg-background'}`}>
+      <div class="container mx-auto px-6">
+        <div class="grid lg:grid-cols-2 gap-20 items-center">
+          <div class="relative">
+            <div class={`relative z-10 overflow-hidden shadow-2xl ${
+              paleta === 'arctic' ? 'rounded-2xl' :
+              paleta === 'cosmic' ? 'rounded-full border-4 border-primary shadow-cosmic' :
+              paleta === 'tropical' ? 'rounded-[50%_20%_50%_20%] border-8 border-teal-500/20' :
+              'rounded-none border-[12px] border-white shadow-lg sepia-[30%]'
+            }`}>
+              <img src="https://source.unsplash.com/800x1000/?veterinary,team" alt="Equipo veterinario" class="w-full h-auto grayscale-0" />
+            </div>
+            {paleta === 'arctic' && <div class="absolute -top-10 -left-10 w-40 h-40 bg-secondary/20 rounded-full blur-3xl"></div>}
+          </div>
+
+          <div class="space-y-8">
+            <h2 class={`text-5xl font-bold ${paleta === 'tropical' ? 'font-display' : ''}`}>Por Qué Elegirnos</h2>
+            
+            <div class="grid gap-6">
+              {[
+                { title: 'Profesionales Certificados', icon: '✅' },
+                { title: 'Tecnología Moderna', icon: '🚀' },
+                { title: 'Atención Personalizada', icon: '❤️' },
+                { title: 'Seguimiento Continuo', icon: '📅' }
+              ].map(feature => (
+                <div class={`flex items-start gap-4 p-6 rounded-2xl transition-all hover:translate-x-2 ${
+                  paleta === 'arctic' ? 'bg-white shadow-sm' :
+                  paleta === 'cosmic' ? 'bg-white/5 border border-white/10' :
+                  paleta === 'tropical' ? 'bg-secondary/10 border-l-4 border-secondary' :
+                  'bg-cream border border-dark/5 shadow-vintage'
+                }`}>
+                  <span class="text-3xl">{feature.icon}</span>
+                  <div>
+                    <h4 class="text-xl font-bold mb-1">{feature.title}</h4>
+                    <p class="opacity-60 text-sm">Ofreciendo el mejor nivel de cuidado en {ciudad}.</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-32 bg-white" id="faq">
+      <div class="container mx-auto px-6 max-w-4xl">
+        <h2 class={`text-5xl font-bold text-center mb-16 ${paleta === 'tropical' ? 'font-display' : ''}`}>Preguntas Frecuentes</h2>
+        
+        <div class="space-y-4">
+          {[
+            { q: '¿Cuál es el costo de una consulta?', a: 'Desde $15.000, varía según el nivel de urgencia y servicio.' },
+            { q: '¿Atienden urgencias?', a: siteConfig.funcionalidades.urgencias_24_7 ? 'Sí, estamos disponibles 24/7.' : 'Consulta nuestros horarios de atención.' },
+            { q: '¿Qué documentos necesito?', a: 'Carnet de vacunas y exámenes previos si los tiene.' },
+            { q: '¿Puedo agendar online?', a: 'Sí, directamente haciendo clic en el botón Reservar.' }
+          ].map((item, i) => (
+            <div class={`group transition-all ${
+              paleta === 'vintage' ? 'border-b-2 border-dark/10 pb-4' : 'bg-light/30 rounded-2xl p-6 border border-transparent hover:border-primary/20 hover:bg-white hover:shadow-xl'
+            }`}>
+              <h4 class="text-xl font-bold mb-2 flex justify-between items-center">
+                {item.q}
+                <span class="text-primary">+</span>
+              </h4>
+              <p class="hidden group-hover:block opacity-70 mt-4 leading-relaxed transition-all">
+                {item.a}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class={`py-32 text-center relative overflow-hidden ${
+      paleta === 'arctic' ? 'bg-primary text-white' :
+      paleta === 'cosmic' ? 'bg-gradient-to-br from-dark via-primary to-secondary text-white' :
+      paleta === 'tropical' ? 'bg-secondary text-white' :
+      'bg-primary text-white'
+    }`}>
+      {paleta === 'cosmic' && (
+          <div class="absolute inset-0 z-0 opacity-40">
+              <div class="absolute top-0 right-0 w-96 h-96 bg-accent blur-[150px]"></div>
+              <div class="absolute bottom-0 left-0 w-96 h-96 bg-star blur-[150px]"></div>
+          </div>
+      )}
+      <div class="container mx-auto px-6 relative z-10">
+        <h2 class="text-5xl md:text-7xl font-bold mb-8">¿Listo para Cuidar a tu Mascota?</h2>
+        <p class="text-2xl mb-12 opacity-80">Agenda tu cita hoy y recibe la mejor atención en {ciudad}.</p>
+        <div class="flex flex-wrap justify-center gap-6">
+          <button class={`px-12 py-5 rounded-2xl font-bold text-xl shadow-2xl transition-all hover:scale-110 ${
+            paleta === 'cosmic' ? 'bg-accent text-white' : 'bg-white text-primary'
+          }`}>
+            Agendar Ahora
+          </button>
+          <button class="px-12 py-5 rounded-2xl font-bold text-xl bg-transparent border-2 border-white text-white hover:bg-white/10 transition-all">
+            WhatsApp
+          </button>
+        </div>
+      </div>
+    </section>
+	</main>
+
+  <footer class={`py-20 border-t ${
+    paleta === 'cosmic' ? 'bg-dark text-white/60 border-white/5' : 
+    paleta === 'vintage' ? 'bg-cream border-dark/10' :
+    'bg-white border-zinc-100'
+  }`}>
+    <div class="container mx-auto px-6">
+      <div class="grid md:grid-cols-4 gap-12 mb-16">
+        <div class="col-span-1 md:col-span-1">
+          <h3 class={`text-2xl font-bold mb-6 ${paleta === 'arctic' ? 'text-dark' : 'text-current'}`}>{nombre}</h3>
+          <p class="text-sm leading-relaxed mb-6">Desde {siteConfig.veterinaria.año_fundacion} ofreciendo cuidado de excelencia para tus mascotas en {ciudad}.</p>
+          <div class="flex gap-4">
+            <span class="w-8 h-8 rounded-lg bg-primary/20 flex items-center justify-center">f</span>
+            <span class="w-8 h-8 rounded-lg bg-primary/20 flex items-center justify-center">t</span>
+            <span class="w-8 h-8 rounded-lg bg-primary/20 flex items-center justify-center">i</span>
+          </div>
+        </div>
+        <div>
+          <h4 class="font-bold text-lg mb-6 text-primary">Navegación</h4>
+          <ul class="space-y-3 text-sm">
+            <li><a href="#">Inicio</a></li>
+            <li><a href="#">Nosotros</a></li>
+            <li><a href="#">Servicios</a></li>
+            <li><a href="#">Blog</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold text-lg mb-6 text-primary">Servicios</h4>
+          <ul class="space-y-3 text-sm">
+            {siteConfig.servicios.slice(0, 4).map(s => (
+              <li><a href="#">{s.nombre}</a></li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold text-lg mb-6 text-primary">Contacto</h4>
+          <ul class="space-y-3 text-sm">
+            <li>📍 {siteConfig.veterinaria.direccion}</li>
+            <li>📞 {siteConfig.veterinaria.telefono}</li>
+            <li>✉️ {siteConfig.veterinaria.email}</li>
+          </ul>
+        </div>
+      </div>
+      <div class="text-center pt-10 border-t border-current/10 text-xs">
+        <p>© 2025 {nombre}. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+</Layout>

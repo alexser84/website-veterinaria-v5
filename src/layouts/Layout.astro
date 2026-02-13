@@ -1,0 +1,77 @@
+---
+import { siteConfig } from '../data/siteConfig.json';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { 
+  title = `${siteConfig.veterinaria.nombre} - Veterinaria en ${siteConfig.veterinaria.ciudad}`,
+  description = `Atención veterinaria profesional en ${siteConfig.veterinaria.ciudad}. ${siteConfig.veterinaria.especialidades.join(', ')}. Agenda tu cita.`
+} = Astro.props;
+
+const paleta = siteConfig.estilo.paleta;
+
+const fonts = {
+  arctic: 'https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&family=Open+Sans:wght@400;500&display=swap',
+  cosmic: 'https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700;800&family=Barlow:wght@400;500&display=swap',
+  tropical: 'https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600;700&family=Lato:wght@400;500&display=swap',
+  vintage: 'https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@400;600;700&family=Merriweather:wght@400;700&display=swap'
+};
+---
+
+<!DOCTYPE html>
+<html lang="es" data-theme={paleta}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="description" content={description} />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href={fonts[paleta as keyof typeof fonts]} rel="stylesheet" />
+
+    <!-- SEO -->
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="/og-image.jpg" />
+    <meta property="og:type" content="website" />
+    
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "VeterinaryCare",
+      "name": siteConfig.veterinaria.nombre,
+      "telephone": siteConfig.veterinaria.telefono,
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": siteConfig.veterinaria.direccion,
+        "addressLocality": siteConfig.veterinaria.ciudad,
+        "addressCountry": "CL"
+      }
+    })} />
+  </head>
+  <body class={`theme-${paleta} min-h-screen`}>
+    <slot />
+    
+    <!-- WhatsApp Button Placeholder -->
+    {siteConfig.funcionalidades.whatsapp_flotante && (
+      <a 
+        href={`https://wa.me/${siteConfig.veterinaria.whatsapp}`}
+        target="_blank"
+        class={`fixed bottom-8 right-8 w-16 h-16 rounded-full flex items-center justify-center shadow-2xl z-50 transition-transform hover:scale-110 ${
+          paleta === 'cosmic' ? 'bg-accent text-white animate-glow' : 
+          paleta === 'tropical' ? 'bg-secondary text-white border-2 border-white' : 
+          paleta === 'vintage' ? 'bg-primary text-white shadow-vintage' : 
+          'bg-primary text-white'
+        }`}
+      >
+        <svg class="w-10 h-10" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-2.135 0-3.882 1.747-3.882 3.882 0 .205.022.408.065.603l-1.082 3.931 4.051-1.062c.264.137.554.212.848.212 2.135 0 3.882-1.747 3.882-3.882 0-2.135-1.747-3.882-3.882-3.882zm2.147 5.567c-.234.331-.699.412-1.03.177l-1.01-.715c-.279-.197-.359-.579-.177-.866l.338-.535c.182-.287.561-.371.848-.188l1.01.715c.234.165.31.472.177.712l-.156.3zm-.124-2.193l-1.01-.715c-.287-.203-.68-.119-.861.188l-.338.535c-.181.287-.093.667.194.87l1.01.715c.287.203.68.119.861-.188l.338-.535c.181-.287.093-.667-.194-.87zM12 2C6.48 2 2 6.48 2 12c0 2.17.7 4.19 1.94 5.86L2.87 21.13l3.27-1.07C7.81 21.3 9.83 22 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm0 18c-1.84 0-3.56-.63-4.94-1.68l-.33-.25-2.27.75.76-2.23-.23-.34A7.94 7.94 0 014 12c0-4.41 3.59-8 8-8s8 3.59 8 8-3.59 8-8 8z"/></svg>
+      </a>
+    )}
+  </body>
+</html>

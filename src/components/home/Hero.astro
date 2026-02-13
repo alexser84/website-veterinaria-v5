@@ -1,0 +1,107 @@
+---
+import { siteConfig } from '../../data/siteConfig.json';
+
+const paleta = siteConfig.estilo.paleta;
+const { nombre, especialidades, ciudad } = siteConfig.veterinaria;
+---
+
+<section class={`relative min-h-[90vh] flex items-center overflow-hidden pt-20 pb-24 ${
+  paleta === 'cosmic' ? 'bg-dark' : 'bg-background'
+}`}>
+  
+  {/* BACKGROUND EFFECTS */}
+  {paleta === 'arctic' && (
+      <div class="absolute inset-0 opacity-10 pointer-events-none">
+          <div class="absolute top-10 left-10 w-64 h-64 bg-primary blur-3xl rounded-full"></div>
+          <div class="absolute bottom-10 right-10 w-96 h-96 bg-secondary blur-3xl rounded-full"></div>
+      </div>
+  )}
+
+  {paleta === 'cosmic' && (
+      <div class="absolute inset-0 z-0">
+          {Array.from({ length: 50 }).map((_, i) => (
+              <div 
+                class="star" 
+                style={`top: ${Math.random() * 100}%; left: ${Math.random() * 100}%; width: ${Math.random() * 3}px; height: ${Math.random() * 3}px; --duration: ${Math.random() * 3 + 2}s; animation-delay: ${Math.random() * 5}s;`}
+              ></div>
+          ))}
+          <div class="absolute top-1/4 right-1/4 w-[500px] h-[500px] bg-secondary/20 rounded-full blur-[120px] animate-pulse"></div>
+      </div>
+  )}
+
+  <div class="container mx-auto px-6 relative z-10">
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <div class={`${paleta === 'arctic' ? 'text-center lg:text-left mx-auto lg:mx-0' : ''}`}>
+        <h1 class={`text-6xl md:text-8xl font-bold mb-6 leading-tight ${
+          paleta === 'arctic' ? 'text-dark' :
+          paleta === 'cosmic' ? 'text-transparent bg-clip-text bg-gradient-to-r from-primary via-secondary to-accent' :
+          paleta === 'tropical' ? 'text-dark font-heading' :
+          'text-dark font-heading leading-none mb-8'
+        }`}>
+          {nombre}
+        </h1>
+        <p class={`text-xl md:text-2xl mb-10 max-w-2xl ${
+          paleta === 'arctic' ? 'text-dark/60' :
+          paleta === 'cosmic' ? 'text-light/70' :
+          paleta === 'tropical' ? 'text-dark/80 font-body' :
+          'text-secondary font-body italic'
+        }`}>
+          Especialistas en {especialidades.join(', ')} en {ciudad}.
+        </p>
+        
+        <div class={`flex flex-wrap gap-4 ${paleta === 'arctic' ? 'justify-center lg:justify-start' : ''}`}>
+          <button class={`px-10 py-4 rounded-xl font-bold text-lg transition-all hover:scale-105 ${
+            paleta === 'arctic' ? 'bg-primary text-white shadow-xl' :
+            paleta === 'cosmic' ? 'bg-white text-dark shadow-cosmic' :
+            paleta === 'tropical' ? 'bg-secondary text-white rounded-full' :
+            'bg-primary text-white shadow-vintage transform -rotate-2 hover:rotate-0'
+          }`}>
+            Agendar Cita
+          </button>
+          <button class={`px-10 py-4 rounded-xl font-bold text-lg transition-all border-2 ${
+            paleta === 'arctic' ? 'border-primary text-primary bg-white/50 backdrop-blur' :
+            paleta === 'cosmic' ? 'border-secondary text-white hover:bg-secondary/20' :
+            paleta === 'tropical' ? 'border-primary text-primary bg-transparent' :
+            'border-secondary text-secondary bg-cream shadow-sm rotate-2 hover:rotate-0'
+          }`}>
+            Llamar
+          </button>
+        </div>
+
+        <div class="mt-12 flex items-center gap-8 justify-center lg:justify-start">
+            <div class={`text-center px-6 py-2 rounded-2xl ${paleta === 'arctic' ? 'bg-white shadow-sm' : 'bg-white/5 backdrop-blur'}`}>
+                <span class="block text-2xl font-bold">5+</span>
+                <span class="text-xs opacity-60 uppercase tracking-widest">Años</span>
+            </div>
+            <div class={`text-center px-6 py-2 rounded-2xl ${paleta === 'arctic' ? 'bg-white shadow-sm' : 'bg-white/5 backdrop-blur'}`}>
+                <span class="block text-2xl font-bold">4.9★</span>
+                <span class="text-xs opacity-60 uppercase tracking-widest">Rating</span>
+            </div>
+        </div>
+      </div>
+
+      <div class={`relative ${paleta === 'vintage' ? 'p-4' : ''}`}>
+        <div class={`relative z-10 overflow-hidden shadow-2xl transition-transform duration-700 hover:scale-105 ${
+          paleta === 'arctic' ? 'rounded-2xl' :
+          paleta === 'cosmic' ? 'rounded-3xl border-4 border-accent/30 shadow-cosmic animate-glow' :
+          paleta === 'tropical' ? 'rounded-[3rem] rotate-3' :
+          'rounded-sm border-8 border-white shadow-lg -rotate-2 sepia-[20%] contrast-[110%]'
+        }`}>
+          <img 
+            src={`/images/hero/arctic.jpg`}
+            alt={`${nombre} hero`}
+            class="w-full h-auto object-cover aspect-[4/5]"
+          />
+        </div>
+        
+        {/* DECORATIVE ELEMENTS */}
+        {paleta === 'tropical' && (
+            <div class="absolute -top-10 -right-10 text-8xl animate-bounce-subtle pointer-events-none">🌺</div>
+        )}
+        {paleta === 'vintage' && (
+            <div class="absolute -bottom-6 -left-6 bg-accent text-white px-6 py-2 font-black text-2xl shadow-xl -rotate-12 z-20">EST. 1975</div>
+        )}
+      </div>
+    </div>
+  </div>
+</section>

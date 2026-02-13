@@ -1,0 +1,165 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --transition-base: 0.3s ease;
+    }
+
+    /* PALETA ARCTIC */
+    [data-theme="arctic"] {
+        --primary: #0EA5E9;
+        --secondary: #A5F3FC;
+        --accent: #FFFFFF;
+        --dark: #0C4A6E;
+        --light: #F0F9FF;
+        --background: var(--light);
+
+        --font-heading: 'Nunito Sans', sans-serif;
+        --font-body: 'Open Sans', sans-serif;
+    }
+
+    /* PALETA COSMIC */
+    [data-theme="cosmic"] {
+        --primary: #6366F1;
+        --secondary: #8B5CF6;
+        --accent: #EC4899;
+        --dark: #1E1B4B;
+        --light: #EEF2FF;
+        --background: #0F172A;
+        /* Sobreescribimos para el espacio */
+        --star: #FDE047;
+
+        --font-heading: 'Exo 2', sans-serif;
+        --font-body: 'Barlow', sans-serif;
+    }
+
+    /* PALETA TROPICAL */
+    [data-theme="tropical"] {
+        --primary: #14B8A6;
+        --secondary: #F59E0B;
+        --accent: #EC4899;
+        --tertiary: #8B5CF6;
+        --dark: #134E4A;
+        --light: #CCFBF1;
+        --background: #F0FDFA;
+
+        --font-display: 'Pacifico', cursive;
+        --font-heading: 'Poppins', sans-serif;
+        --font-body: 'Lato', sans-serif;
+    }
+
+    /* PALETA VINTAGE */
+    [data-theme="vintage"] {
+        --primary: #C2410C;
+        --secondary: #B45309;
+        --accent: #059669;
+        --dark: #431407;
+        --light: #FFF7ED;
+        --cream: #FFFBEB;
+        --background: var(--cream);
+
+        --font-heading: 'Zilla Slab', serif;
+        --font-body: 'Merriweather', serif;
+    }
+
+    body {
+        @apply bg-background text-dark font-body transition-colors duration-500;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+        @apply font-heading transition-colors duration-500;
+    }
+}
+
+@layer components {
+
+    /* ANIMATIONS */
+    @keyframes shimmer {
+        0% {
+            background-position: -200% 0;
+        }
+
+        100% {
+            background-position: 200% 0;
+        }
+    }
+
+    .animate-shimmer {
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+        background-size: 200% 100%;
+        animation: shimmer 2s infinite;
+    }
+
+    @keyframes glow-pulse {
+
+        0%,
+        100% {
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.4);
+        }
+
+        50% {
+            box-shadow: 0 0 40px rgba(139, 92, 246, 0.6);
+        }
+    }
+
+    .animate-glow {
+        animation: glow-pulse 3s infinite;
+    }
+
+    @keyframes bounce-subtle {
+
+        0%,
+        100% {
+            transform: translateY(0);
+        }
+
+        50% {
+            transform: translateY(-10px);
+        }
+    }
+
+    .animate-bounce-subtle {
+        animation: bounce-subtle 2s ease-in-out infinite;
+    }
+
+    @keyframes rock {
+
+        0%,
+        100% {
+            transform: rotate(-1deg);
+        }
+
+        50% {
+            transform: rotate(1deg);
+        }
+    }
+
+    .animate-rock {
+        animation: rock 4s ease-in-out infinite;
+    }
+
+    /* Star animation for Cosmic */
+    @keyframes starglow {
+
+        0%,
+        100% {
+            opacity: 0.3;
+            transform: scale(0.8);
+        }
+
+        50% {
+            opacity: 1;
+            transform: scale(1.2);
+        }
+    }
+
+    .star {
+        @apply absolute bg-star rounded-full blur-[1px];
+        animation: starglow var(--duration) ease-in-out infinite;
+    }
+}

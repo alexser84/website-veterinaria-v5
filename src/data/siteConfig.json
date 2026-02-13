@@ -1,0 +1,74 @@
+{
+    "veterinaria": {
+        "nombre": "Vet Ártico",
+        "ciudad": "Punta Arenas",
+        "telefono": "+56 61 223 4455",
+        "whatsapp": "56961223445",
+        "email": "contacto@vetartico.cl",
+        "direccion": "Av. Independencia 456",
+        "horarios": "Lun-Sáb: 10:00 - 18:00",
+        "año_fundacion": 2020,
+        "especialidades": [
+            "perros",
+            "gatos",
+            "exoticos"
+        ]
+    },
+    "estilo": {
+        "paleta": "arctic",
+        "target": "familias",
+        "hero_type": "imagen_grande",
+        "layout": "moderno"
+    },
+    "paginas": {
+        "nosotros": {
+            "equipo": true
+        },
+        "blog": true,
+        "galeria": true,
+        "testimonios": true,
+        "contacto": true
+    },
+    "servicios": [
+        {
+            "id": 1,
+            "nombre": "Medicina Preventiva",
+            "descripcion": "Cuidado cristalino para que tu mascota nunca deje de brillar.",
+            "icon": "ShieldCheck",
+            "incluye": [
+                "Vacunación",
+                "Desparasitación",
+                "Chequeo anual"
+            ]
+        },
+        {
+            "id": 2,
+            "nombre": "Urgencias 24/7",
+            "descripcion": "Atención rápida y precisa incluso en las condiciones más frías.",
+            "icon": "Stethoscope",
+            "incluye": [
+                "Atención nocturna",
+                "Ambulancia",
+                "Primeros auxilios"
+            ]
+        },
+        {
+            "id": 3,
+            "nombre": "Especialidades",
+            "descripcion": "Expertos en animales de todas las latitudes.",
+            "icon": "Heart",
+            "incluye": [
+                "Cardiología",
+                "Dermatología",
+                "Nutrición"
+            ]
+        }
+    ],
+    "funcionalidades": {
+        "reserva_online": true,
+        "whatsapp_flotante": true,
+        "formulario_contacto": true,
+        "redes_sociales": true,
+        "urgencias_24_7": true
+    }
+}
